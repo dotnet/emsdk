@@ -284,13 +284,25 @@ extends:
                 -configuration $(_BuildConfig)
                 -pack
                 -sign
+                /p:TargetOS=windows
+                /p:TargetArchitecture=x64
+                /p:TargetRid=win-x64
+                $(_InternalBuildArgs)
+              displayName: Build
+            # The workload pack MSIs are built from the signed packs, so this needs to be a separate build invocation.
+            # It publishes the packs from the previous step too.
+            - script: build.cmd
+                -ci
+                -configuration $(_BuildConfig)
+                -sign
                 -publish
+                /p:BuildWorkloadPackMsis=true
                 /p:TargetOS=windows
                 /p:TargetArchitecture=x64
                 /p:TargetRid=win-x64
                 /p:AssetManifestFileName=win-x64.xml
                 $(_InternalBuildArgs)
-              displayName: Build and Publish
+              displayName: Build workload pack MSIs and Publish
             - script: |
                 rmdir /s /q binaryen node python llvm emscripten
               displayName: Remove temporary artifacts
@@ -316,13 +328,25 @@ extends:
                 -configuration $(_BuildConfig)
                 -pack
                 -sign
+                /p:TargetOS=windows
+                /p:TargetArchitecture=arm64
+                /p:TargetRid=win-arm64
+                $(_InternalBuildArgs)
+              displayName: Build
+            # The workload pack MSIs are built from the signed packs, so this needs to be a separate build invocation.
+            # It publishes the packs from the previous step too.
+            - script: build.cmd
+                -ci
+                -configuration $(_BuildConfig)
+                -sign
                 -publish
+                /p:BuildWorkloadPackMsis=true
                 /p:TargetOS=windows
                 /p:TargetArchitecture=arm64
                 /p:TargetRid=win-arm64
                 /p:AssetManifestFileName=win-arm64.xml
                 $(_InternalBuildArgs)
-              displayName: Build and Publish
+              displayName: Build workload pack MSIs and Publish
             - script: |
                 rmdir /s /q binaryen node python llvm emscripten
               displayName: Remove temporary artifacts
