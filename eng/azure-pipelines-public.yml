@@ -126,8 +126,6 @@ stages:
         - script: build.cmd
             -ci
             -configuration $(_BuildConfig)
-            -restore
-            -build
             -sign
             -publish
             /p:BuildWorkloadPackMsis=true
