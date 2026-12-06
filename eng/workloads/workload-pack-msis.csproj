@@ -1,0 +1,80 @@
+<!--
+  Builds the MSIs and their NuGet payload packages (<pack id>.Msi.<platform>) for the Windows emsdk packs that were built
+  and signed by a previous invocation of the build. The SDK uses these MSIs for its Visual Studio workload components
+  instead of building them, so they're only built and published once per emsdk version.
+-->
+<Project>
+  <Import Sdk="Microsoft.NET.Sdk" Project="Sdk.props" />
+
+  <PropertyGroup>
+    <TargetFramework>$(NetCurrent)</TargetFramework>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultItems>false</EnableDefaultItems>
+
+    <WorkloadIntermediateOutputPath>$(ArtifactsObjDir)workloads/</WorkloadIntermediateOutputPath>
+    <WorkloadOutputPath>$(ArtifactsBinDir)workloads/</WorkloadOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.DotNet.Build.Tasks.Workloads" Version="$(MicrosoftDotNetBuildTasksWorkloadsVersion)" />
+
+    <!-- WiX toolset CLI is a tool package so we need to set ExcludeAssets. -->
+    <PackageReference Include="Microsoft.Wix" Version="$(MicrosoftWixToolsetSdkVersion)" ExcludeAssets="all" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.WixToolset.Heat" Version="$(MicrosoftWixToolsetSdkVersion)" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.WixToolset.Dependency.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.WixToolset.Util.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.WixToolset.UI.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <WixExe>$(PkgMicrosoft_Wix)\tools\net6.0\any\wix.exe</WixExe>
+    <HeatExe>$(PkgMicrosoft_WixToolset_Heat)\tools\net472\x64\heat.exe</HeatExe>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <WixExtensions Include="$(PkgMicrosoft_WixToolset_UI_wixext)\wixext6\WixToolset.UI.wixext.dll" />
+    <WixExtensions Include="$(PkgMicrosoft_WixToolset_Dependency_wixext)\wixext6\WixToolset.Dependency.wixext.dll" />
+    <WixExtensions Include="$(PkgMicrosoft_WixToolset_Util_wixext)\wixext6\WixToolset.Util.wixext.dll" />
+  </ItemGroup>
+
+  <Import Sdk="Microsoft.NET.Sdk" Project="Sdk.targets" />
+
+  <Target Name="Build">
+    <ItemGroup>
+      <WorkloadPackFiles Include="$(ArtifactsShippingPackagesDir)Microsoft.NET.Runtime.Emscripten.$(EmscriptenVersion).*.$(TargetRid).*.nupkg"
+                         Exclude="$(ArtifactsShippingPackagesDir)*.Msi.*.nupkg" />
+
+      <!-- Use the same short names as the SDK's workloads.csproj so the MSI file names match. -->
+      <ShortNames Include="microsoft.netcore.app.runtime;Microsoft.NETCore.App.Runtime;microsoft.net.runtime;Microsoft.NET.Runtime;Microsoft.NET.Sdk">
+        <Replacement>Microsoft</Replacement>
+      </ShortNames>
+    </ItemGroup>
+
+    <Error Text="Could not find any emsdk packs for $(TargetRid) in $(ArtifactsShippingPackagesDir)."
+           Condition="'@(WorkloadPackFiles)' == ''" />
+
+    <!-- The pack contents are already signed, so we sign the MSIs as a whole instead of using wixpacks to sign their contents again. -->
+    <CreateWorkloadPackMsis BaseIntermediateOutputPath="$(WorkloadIntermediateOutputPath)"
+                            BaseOutputPath="$(WorkloadOutputPath)"
+                            CreateWixPacks="false"
+                            HeatExe="$(HeatExe)"
+                            ShortNames="@(ShortNames)"
+                            WixExe="$(WixExe)"
+                            WixExtensions="@(WixExtensions)"
+                            WorkloadPackFiles="@(WorkloadPackFiles)">
+      <Output TaskParameter="Msis" ItemName="Msis" />
+    </CreateWorkloadPackMsis>
+
+    <ItemGroup>
+      <MsiPackageProjects Include="%(Msis.PackageProject)" />
+    </ItemGroup>
+
+    <!-- The generated projects all have the same name, so give each its own intermediate directory. -->
+    <MSBuild Projects="@(MsiPackageProjects)"
+             Properties="IsShippingPackage=true;IncludeSymbols=false;BaseIntermediateOutputPath=%(MsiPackageProjects.RootDir)%(MsiPackageProjects.Directory)obj\"
+             Targets="Restore;Pack" />
+  </Target>
+
+</Project>

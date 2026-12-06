@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ProjectToBuild BuildInParallel="false" Include="$(MSBuildThisFileDirectory)emsdk.proj" />
+    <ProjectToBuild BuildInParallel="false" Include="$(MSBuildThisFileDirectory)emsdk.proj" Condition="'$(BuildWorkloadPackMsis)' != 'true'" />
+    <!-- Runs in a separate build invocation after the packs were built and signed. -->
+    <ProjectToBuild Include="$(MSBuildThisFileDirectory)workloads\workload-pack-msis.csproj" Condition="'$(BuildWorkloadPackMsis)' == 'true'" />
   </ItemGroup>
 </Project>

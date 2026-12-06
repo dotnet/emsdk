@@ -116,13 +116,26 @@ stages:
             -prepareMachine
             -configuration $(_BuildConfig)
             -pack
-            -publish
             -sign
             /p:TargetOS=windows
             /p:TargetArchitecture=$(targetArchitecture)
             /p:TargetRid=win-$(targetArchitecture)
             $(_InternalBuildArgs)
-          displayName: Build and Publish
+          displayName: Build
+        # The workload pack MSIs are built from the signed packs, so this needs to be a separate build invocation.
+        - script: build.cmd
+            -ci
+            -configuration $(_BuildConfig)
+            -restore
+            -build
+            -sign
+            -publish
+            /p:BuildWorkloadPackMsis=true
+            /p:TargetOS=windows
+            /p:TargetArchitecture=$(targetArchitecture)
+            /p:TargetRid=win-$(targetArchitecture)
+            $(_InternalBuildArgs)
+          displayName: Build workload pack MSIs and Publish
         - script: |
             rmdir /s /q binaryen node python llvm emscripten
           displayName: Remove temporary artifacts

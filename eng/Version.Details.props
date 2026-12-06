@@ -25,6 +25,8 @@ This file should be imported by eng/Versions.props
     <runtimeosxx64MicrosoftNETCoreRuntimeWasmPythonTransportPackageVersion>12.0.0-alpha.1.26573.1</runtimeosxx64MicrosoftNETCoreRuntimeWasmPythonTransportPackageVersion>
     <runtimewinarm64MicrosoftNETCoreRuntimeWasmPythonTransportPackageVersion>12.0.0-alpha.1.26573.1</runtimewinarm64MicrosoftNETCoreRuntimeWasmPythonTransportPackageVersion>
     <runtimewinx64MicrosoftNETCoreRuntimeWasmPythonTransportPackageVersion>12.0.0-alpha.1.26573.1</runtimewinx64MicrosoftNETCoreRuntimeWasmPythonTransportPackageVersion>
+    <!-- dotnet-dotnet dependencies -->
+    <MicrosoftDotNetBuildTasksWorkloadsPackageVersion>12.0.0-beta.26606.104</MicrosoftDotNetBuildTasksWorkloadsPackageVersion>
     <!-- dotnet-emscripten dependencies -->
     <MicrosoftNETCoreRuntimeWasmEmscriptenTransportPackageVersion>12.0.0-alpha.1.26603.2</MicrosoftNETCoreRuntimeWasmEmscriptenTransportPackageVersion>
     <!-- dotnet-llvm-project dependencies -->
@@ -97,6 +99,8 @@ This file should be imported by eng/Versions.props
     <runtimeosxx64MicrosoftNETCoreRuntimeWasmPythonTransportVersion>$(runtimeosxx64MicrosoftNETCoreRuntimeWasmPythonTransportPackageVersion)</runtimeosxx64MicrosoftNETCoreRuntimeWasmPythonTransportVersion>
     <runtimewinarm64MicrosoftNETCoreRuntimeWasmPythonTransportVersion>$(runtimewinarm64MicrosoftNETCoreRuntimeWasmPythonTransportPackageVersion)</runtimewinarm64MicrosoftNETCoreRuntimeWasmPythonTransportVersion>
     <runtimewinx64MicrosoftNETCoreRuntimeWasmPythonTransportVersion>$(runtimewinx64MicrosoftNETCoreRuntimeWasmPythonTransportPackageVersion)</runtimewinx64MicrosoftNETCoreRuntimeWasmPythonTransportVersion>
+    <!-- dotnet-dotnet dependencies -->
+    <MicrosoftDotNetBuildTasksWorkloadsVersion>$(MicrosoftDotNetBuildTasksWorkloadsPackageVersion)</MicrosoftDotNetBuildTasksWorkloadsVersion>
     <!-- dotnet-emscripten dependencies -->
     <MicrosoftNETCoreRuntimeWasmEmscriptenTransportVersion>$(MicrosoftNETCoreRuntimeWasmEmscriptenTransportPackageVersion)</MicrosoftNETCoreRuntimeWasmEmscriptenTransportVersion>
     <!-- dotnet-llvm-project dependencies -->
