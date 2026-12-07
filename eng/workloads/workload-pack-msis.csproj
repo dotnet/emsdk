@@ -3,18 +3,18 @@
   and signed by a previous invocation of the build. The SDK uses these MSIs for its Visual Studio workload components
   instead of building them, so they're only built and published once per emsdk version.
 -->
-<Project>
-  <Import Sdk="Microsoft.NET.Sdk" Project="Sdk.props" />
+<Project Sdk="Microsoft.Build.NoTargets">
 
   <PropertyGroup>
-    <TargetFramework>$(NetCurrent)</TargetFramework>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <TargetFramework>$(BundledNETCoreAppTargetFramework)</TargetFramework>
     <IsPackable>false</IsPackable>
-    <EnableDefaultItems>false</EnableDefaultItems>
 
     <WorkloadIntermediateOutputPath>$(ArtifactsObjDir)workloads/</WorkloadIntermediateOutputPath>
     <WorkloadOutputPath>$(ArtifactsBinDir)workloads/</WorkloadOutputPath>
+
+    <!-- The WiX extension packages add their extension assembly from this folder to @(WixExtension). The WiX SDK
+         normally sets it, but we only use the WiX CLI and the MSBuild tasks from Microsoft.DotNet.Build.Tasks.Workloads. -->
+    <WixToolsetExtensionPackageFolder>wixext6</WixToolsetExtensionPackageFolder>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,26 +22,13 @@
 
     <!-- WiX toolset CLI is a tool package so we need to set ExcludeAssets. -->
     <PackageReference Include="Microsoft.Wix" Version="$(MicrosoftWixToolsetSdkVersion)" ExcludeAssets="all" GeneratePathProperty="true" />
-    <PackageReference Include="Microsoft.WixToolset.Heat" Version="$(MicrosoftWixToolsetSdkVersion)" GeneratePathProperty="true" />
-    <PackageReference Include="Microsoft.WixToolset.Dependency.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" GeneratePathProperty="true" />
-    <PackageReference Include="Microsoft.WixToolset.Util.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" GeneratePathProperty="true" />
-    <PackageReference Include="Microsoft.WixToolset.UI.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.WixToolset.Heat" Version="$(MicrosoftWixToolsetSdkVersion)" />
+    <PackageReference Include="Microsoft.WixToolset.Dependency.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" />
+    <PackageReference Include="Microsoft.WixToolset.Util.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" />
+    <PackageReference Include="Microsoft.WixToolset.UI.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" />
   </ItemGroup>
 
-  <PropertyGroup>
-    <WixExe>$(PkgMicrosoft_Wix)\tools\net6.0\any\wix.exe</WixExe>
-    <HeatExe>$(PkgMicrosoft_WixToolset_Heat)\tools\net472\x64\heat.exe</HeatExe>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <WixExtensions Include="$(PkgMicrosoft_WixToolset_UI_wixext)\wixext6\WixToolset.UI.wixext.dll" />
-    <WixExtensions Include="$(PkgMicrosoft_WixToolset_Dependency_wixext)\wixext6\WixToolset.Dependency.wixext.dll" />
-    <WixExtensions Include="$(PkgMicrosoft_WixToolset_Util_wixext)\wixext6\WixToolset.Util.wixext.dll" />
-  </ItemGroup>
-
-  <Import Sdk="Microsoft.NET.Sdk" Project="Sdk.targets" />
-
-  <Target Name="Build">
+  <Target Name="BuildWorkloadPackMsis" AfterTargets="Build">
     <ItemGroup>
       <WorkloadPackFiles Include="$(ArtifactsShippingPackagesDir)Microsoft.NET.Runtime.Emscripten.$(EmscriptenVersion).*.$(TargetRid).*.nupkg"
                          Exclude="$(ArtifactsShippingPackagesDir)*.Msi.*.nupkg" />
@@ -50,6 +37,9 @@
       <ShortNames Include="microsoft.netcore.app.runtime;Microsoft.NETCore.App.Runtime;microsoft.net.runtime;Microsoft.NET.Runtime;Microsoft.NET.Sdk">
         <Replacement>Microsoft</Replacement>
       </ShortNames>
+
+      <!-- The WiX CLI package is a .NET tool package without MSBuild assets that would expose its path. -->
+      <_WixExe Include="$(PkgMicrosoft_Wix)\tools\*\any\wix.exe" />
     </ItemGroup>
 
     <Error Text="Could not find any emsdk packs for $(TargetRid) in $(ArtifactsShippingPackagesDir)."
@@ -59,22 +49,28 @@
     <CreateWorkloadPackMsis BaseIntermediateOutputPath="$(WorkloadIntermediateOutputPath)"
                             BaseOutputPath="$(WorkloadOutputPath)"
                             CreateWixPacks="false"
-                            HeatExe="$(HeatExe)"
+                            HeatExe="$(HeatExe64)"
                             ShortNames="@(ShortNames)"
-                            WixExe="$(WixExe)"
-                            WixExtensions="@(WixExtensions)"
+                            WixExe="@(_WixExe)"
+                            WixExtensions="@(WixExtension)"
                             WorkloadPackFiles="@(WorkloadPackFiles)">
       <Output TaskParameter="Msis" ItemName="Msis" />
     </CreateWorkloadPackMsis>
 
     <ItemGroup>
       <MsiPackageProjects Include="%(Msis.PackageProject)" />
+      <!-- The generated projects all have the same name, so give each its own intermediate directory. -->
+      <MsiPackageProjects>
+        <AdditionalProperties>IsShippingPackage=true;IncludeSymbols=false;BaseIntermediateOutputPath=%(RootDir)%(Directory)obj\</AdditionalProperties>
+      </MsiPackageProjects>
     </ItemGroup>
 
-    <!-- The generated projects all have the same name, so give each its own intermediate directory. -->
+    <!-- Restore separately with a unique global property so Pack doesn't reuse the evaluation from before the restore. -->
     <MSBuild Projects="@(MsiPackageProjects)"
-             Properties="IsShippingPackage=true;IncludeSymbols=false;BaseIntermediateOutputPath=%(MsiPackageProjects.RootDir)%(MsiPackageProjects.Directory)obj\"
-             Targets="Restore;Pack" />
+             Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())"
+             Targets="Restore" />
+    <MSBuild Projects="@(MsiPackageProjects)"
+             Targets="Pack" />
   </Target>
 
 </Project>
