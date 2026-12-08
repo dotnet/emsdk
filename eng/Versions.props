@@ -15,4 +15,11 @@
     <EmscriptenVersion>6.0.2</EmscriptenVersion>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <!-- Keep in sync with the WiX versions used by dotnet/sdk for its workload MSIs. -->
+    <MicrosoftWixToolsetSdkVersion>7.0.2-dotnet.15</MicrosoftWixToolsetSdkVersion>
+    <!-- Heat is unavailable in WiX 7. -->
+    <MicrosoftWixToolsetHeatVersion>6.0.3-dotnet.19</MicrosoftWixToolsetHeatVersion>
+  </PropertyGroup>
+
 </Project>

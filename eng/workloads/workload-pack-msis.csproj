@@ -14,7 +14,7 @@
 
     <!-- The WiX extension packages add their extension assembly from this folder to @(WixExtension). The WiX SDK
          normally sets it, but we only use the WiX CLI and the MSBuild tasks from Microsoft.DotNet.Build.Tasks.Workloads. -->
-    <WixToolsetExtensionPackageFolder>wixext6</WixToolsetExtensionPackageFolder>
+    <WixToolsetExtensionPackageFolder>wixext7</WixToolsetExtensionPackageFolder>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,7 +22,7 @@
 
     <!-- WiX toolset CLI is a tool package so we need to set ExcludeAssets. -->
     <PackageReference Include="Microsoft.Wix" Version="$(MicrosoftWixToolsetSdkVersion)" ExcludeAssets="all" GeneratePathProperty="true" />
-    <PackageReference Include="Microsoft.WixToolset.Heat" Version="$(MicrosoftWixToolsetSdkVersion)" />
+    <PackageReference Include="Microsoft.WixToolset.Heat" Version="$(MicrosoftWixToolsetHeatVersion)" />
     <PackageReference Include="Microsoft.WixToolset.Dependency.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" />
     <PackageReference Include="Microsoft.WixToolset.Util.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" />
     <PackageReference Include="Microsoft.WixToolset.UI.wixext" Version="$(MicrosoftWixToolsetSdkVersion)" />
