@@ -8,14 +8,6 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="$(RepoRoot)LICENSE" Pack="true" PackagePath="/" />
-  </ItemGroup>
-
-  <PropertyGroup>
     <!-- Initialize build architecture and OS -->
     <BuildArchitecture Condition="'$(BuildArchitecture)' == ''">$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant)</BuildArchitecture>
 
