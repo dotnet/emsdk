@@ -9,6 +9,8 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <!-- Don't exclude files and folders starting with a '.', i.e. tools/.emsdk_version. -->
     <NoDefaultExcludes>true</NoDefaultExcludes>
+    <!-- The venv Activate.ps1 script of the macOS Python isn't a NuGet install script. -->
+    <NoWarn>$(NoWarn);NU5111</NoWarn>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <ArtifactsDirToPackage>$(ArtifactsObjDir)python\</ArtifactsDirToPackage>
   </PropertyGroup>
