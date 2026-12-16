@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+  <PropertyGroup>
+    <TargetFramework>$(BundledNETCoreAppTargetFramework)</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <BeforePack>$(BeforePack);AddPackageContent</BeforePack>
+    <PackageId>Microsoft.NET.Runtime.Emscripten.$(EmscriptenVersion).Cache.$(TargetRid)</PackageId>
+    <PackageDescription>Contains Emscripten SDK system libraries cache for $(TargetRid).</PackageDescription>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <ArtifactsDirToPackage>$(ArtifactsObjDir).cache-sdk\</ArtifactsDirToPackage>
+  </PropertyGroup>
+
+  <Target Name="AddPackageContent" DependsOnTargets="GenerateUnixPermissionsFile">
+    <ItemGroup>
+      <!-- Pack appends the %(RecursiveDir) of wildcard items to their PackagePath. -->
+      <Content Include="$(ArtifactsDirToPackage)**" PackagePath="tools/" />
+      <Content Include="$(RepoRoot)eng\sdk_files\Emscripten.Cache.props" PackagePath="Sdk/Sdk.props" />
+      <Content Include="$(RepoRoot)eng\sdk_files\Emscripten.Cache.targets" PackagePath="Sdk/Sdk.targets" />
+      <Content Include="$(UnixFilePermissionsFile)" PackagePath="data/" />
+    </ItemGroup>
+  </Target>
+
+</Project>
