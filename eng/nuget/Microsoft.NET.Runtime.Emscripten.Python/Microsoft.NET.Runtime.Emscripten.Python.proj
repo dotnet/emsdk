@@ -6,7 +6,6 @@
     <BeforePack>$(BeforePack);AddPackageContent</BeforePack>
     <PackageId>Microsoft.NET.Runtime.Emscripten.$(EmscriptenVersion).Python.$(TargetRid)</PackageId>
     <PackageDescription>Contains Emscripten Python binaries for $(TargetRid).</PackageDescription>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <!-- Don't exclude files and folders starting with a '.', i.e. tools/.emsdk_version. -->
     <NoDefaultExcludes>true</NoDefaultExcludes>
     <!-- The venv Activate.ps1 script of the macOS Python isn't a NuGet install script. -->
@@ -14,10 +13,6 @@
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <ArtifactsDirToPackage>$(ArtifactsObjDir)python\</ArtifactsDirToPackage>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="$(RepoRoot)LICENSE" Pack="true" PackagePath="/" />
-  </ItemGroup>
 
   <Target Name="AddPackageContent" DependsOnTargets="GenerateUnixPermissionsFile">
     <ItemGroup>

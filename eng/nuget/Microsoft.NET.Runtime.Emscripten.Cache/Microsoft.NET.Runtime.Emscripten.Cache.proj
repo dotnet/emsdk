@@ -6,14 +6,9 @@
     <BeforePack>$(BeforePack);AddPackageContent</BeforePack>
     <PackageId>Microsoft.NET.Runtime.Emscripten.$(EmscriptenVersion).Cache.$(TargetRid)</PackageId>
     <PackageDescription>Contains Emscripten SDK system libraries cache for $(TargetRid).</PackageDescription>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <ArtifactsDirToPackage>$(ArtifactsObjDir).cache-sdk\</ArtifactsDirToPackage>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="$(RepoRoot)LICENSE" Pack="true" PackagePath="/" />
-  </ItemGroup>
 
   <Target Name="AddPackageContent" DependsOnTargets="GenerateUnixPermissionsFile">
     <ItemGroup>

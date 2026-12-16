@@ -10,12 +10,7 @@
     <TargetFramework>$(BundledNETCoreAppTargetFramework)</TargetFramework>
     <IsPackable>true</IsPackable>
     <PackageDescription>Records the version of the Emscripten packages built alongside it. Contains no files and is not meant to be referenced directly.</PackageDescription>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="$(RepoRoot)LICENSE" Pack="true" PackagePath="/" />
-  </ItemGroup>
 
 </Project>

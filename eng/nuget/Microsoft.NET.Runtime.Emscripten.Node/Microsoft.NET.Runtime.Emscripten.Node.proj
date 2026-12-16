@@ -6,7 +6,6 @@
     <BeforePack>$(BeforePack);AddPackageContent</BeforePack>
     <PackageId>Microsoft.NET.Runtime.Emscripten.$(EmscriptenVersion).Node.$(TargetRid)</PackageId>
     <PackageDescription>Contains Emscripten Node binaries for $(TargetRid).</PackageDescription>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <!-- Don't exclude files and folders starting with a '.', i.e. tools/.emsdk_version. -->
     <NoDefaultExcludes>true</NoDefaultExcludes>
     <!-- The npm/npx *.ps1 launcher scripts aren't NuGet install scripts. -->
@@ -14,10 +13,6 @@
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <ArtifactsDirToPackage>$(ArtifactsObjDir)node\</ArtifactsDirToPackage>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="$(RepoRoot)LICENSE" Pack="true" PackagePath="/" />
-  </ItemGroup>
 
   <Target Name="AddPackageContent" DependsOnTargets="GenerateUnixPermissionsFile">
     <ItemGroup>
