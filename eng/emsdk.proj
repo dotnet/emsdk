@@ -57,6 +57,14 @@
     <PackageReference Include="Microsoft.DotNet.Build.Tasks.FileCatalog" Version="$(MicrosoftDotNetBuildTasksFileCatalogVersion)" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="nuget\Microsoft.NET.Runtime.Emscripten.Node\Microsoft.NET.Runtime.Emscripten.Node.proj" />
+    <ProjectReference Include="nuget\Microsoft.NET.Runtime.Emscripten.Python\Microsoft.NET.Runtime.Emscripten.Python.proj" Condition="'$(BuildOS)' != 'linux'" />
+    <ProjectReference Include="nuget\Microsoft.NET.Runtime.Emscripten.Sdk\Microsoft.NET.Runtime.Emscripten.Sdk.proj" />
+    <ProjectReference Include="nuget\Microsoft.NET.Runtime.Emscripten.Cache\Microsoft.NET.Runtime.Emscripten.Cache.proj" />
+    <ProjectReference Include="nuget\Microsoft.NET.Runtime.Emscripten.Internal\Microsoft.NET.Runtime.Emscripten.Internal.proj" />
+  </ItemGroup>
+
   <Target Name="CopyBinaryen" BeforeTargets="ReallyBuild">
     <Message Importance="High" Text="** Copying $(TargetRid) Binaryen to $(BinaryenDir)" />
     <Message Importance="High" Text="** Copying $(BuildRid) Binaryen to $(BuildBinaryenDir)" Condition="'$(TargetRid)' != '$(BuildRid)'" />
@@ -145,7 +153,7 @@
     </Copy>
   </Target>
 
-  <Target Name="ReallyBuild" BeforeTargets="Build">
+  <Target Name="ReallyBuild" BeforeTargets="Build;Pack">
     <Error Condition="'$(TargetRid)' == ''" Text="TargetRid needs to be specified, e.g. 'osx-x64'!" />
 
     <PropertyGroup>
@@ -377,14 +385,5 @@
 
     <Message Condition="Exists('$(_EmscriptenCatOutputPath)')" Importance="High" Text="Generated catalog file: $(_EmscriptenCatOutputPath)" />
     <Message Condition="Exists('$(_NodeCatOutputPath)')" Importance="High" Text="Generated catalog file: $(_NodeCatOutputPath)" />
-  </Target>
-
-  <Target Name="ReallyPack" DependsOnTargets="Build" BeforeTargets="Pack">
-    <Message Importance="High" Text="Creating nuget packages..." />
-    <MSBuild Projects="$(MSBuildThisFileDirectory)nuget\Microsoft.NET.Runtime.Emscripten.Node\Microsoft.NET.Runtime.Emscripten.Node.pkgproj" Targets="Build" />
-    <MSBuild Projects="$(MSBuildThisFileDirectory)nuget\Microsoft.NET.Runtime.Emscripten.Python\Microsoft.NET.Runtime.Emscripten.Python.pkgproj" Targets="Build" Condition="'$(UsesPythonFromEmsdk)' == 'true'" />
-    <MSBuild Projects="$(MSBuildThisFileDirectory)nuget\Microsoft.NET.Runtime.Emscripten.Sdk\Microsoft.NET.Runtime.Emscripten.Sdk.pkgproj" Targets="Build" />
-    <MSBuild Projects="$(MSBuildThisFileDirectory)nuget\Microsoft.NET.Runtime.Emscripten.Cache\Microsoft.NET.Runtime.Emscripten.Cache.pkgproj" Targets="Build" />
-    <MSBuild Projects="$(MSBuildThisFileDirectory)nuget\Microsoft.NET.Runtime.Emscripten.Internal\Microsoft.NET.Runtime.Emscripten.Internal.pkgproj" Targets="Build" />
   </Target>
 </Project>

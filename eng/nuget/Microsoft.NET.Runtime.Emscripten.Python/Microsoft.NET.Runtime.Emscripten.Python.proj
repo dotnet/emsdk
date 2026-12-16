@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+  <PropertyGroup>
+    <TargetFramework>$(BundledNETCoreAppTargetFramework)</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <BeforePack>$(BeforePack);AddPackageContent</BeforePack>
+    <PackageId>Microsoft.NET.Runtime.Emscripten.$(EmscriptenVersion).Python.$(TargetRid)</PackageId>
+    <PackageDescription>Contains Emscripten Python binaries for $(TargetRid).</PackageDescription>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <!-- Don't exclude files and folders starting with a '.', i.e. tools/.emsdk_version. -->
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <ArtifactsDirToPackage>$(ArtifactsObjDir)python\</ArtifactsDirToPackage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(RepoRoot)LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <Target Name="AddPackageContent" DependsOnTargets="GenerateUnixPermissionsFile">
+    <ItemGroup>
+      <!-- Pack appends the %(RecursiveDir) of wildcard items to their PackagePath. -->
+      <Content Include="$(ArtifactsDirToPackage)**" PackagePath="tools/" />
+      <Content Include="$(RepoRoot)eng\sdk_files\Emscripten.Python.props" PackagePath="Sdk/Sdk.props" />
+      <Content Include="$(UnixFilePermissionsFile)" PackagePath="data/" />
+    </ItemGroup>
+  </Target>
+
+</Project>

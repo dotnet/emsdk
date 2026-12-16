@@ -7,10 +7,6 @@
     <NoTargetFrameworkFiltering>true</NoTargetFrameworkFiltering>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(DotNetFinalVersionKind)' == 'release'">
-    <StableVersion>$(VersionPrefix)</StableVersion>
-  </PropertyGroup>
-
   <PropertyGroup>
     <!-- Initialize build architecture and OS -->
     <BuildArchitecture Condition="'$(BuildArchitecture)' == ''">$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant)</BuildArchitecture>
@@ -36,8 +32,6 @@
     <RootRepoDir>$(ProjectDir)</RootRepoDir>
     <ProjectDir Condition="'$(__ProjectDir)'==''">$(MSBuildThisFileDirectory)</ProjectDir>
 
-    <BaseIntermediateOutputPath>$(RootRepoDir)artifacts\obj\$(PlatformConfigPathPart)\</BaseIntermediateOutputPath>
-
     <SourceDir>$(__SourceDir)\</SourceDir>
     <SourceDir Condition="'$(__SourceDir)'==''">$(ProjectDir)src\</SourceDir>
 
@@ -51,16 +45,16 @@
   <PropertyGroup>
     <BinaryenDir>$(ProjectDir)\binaryen\dotnet</BinaryenDir>
     <BuildBinaryenDir Condition="'$(TargetRid)' == '$(BuildRid)'">$(BinaryenDir)</BuildBinaryenDir>
-    <BuildBinaryenDir Condition="'$(TargetRid)' != '$(BuildRid)'">$(BaseIntermediateOutputPath)\build\binaryen\$(BuildRid)</BuildBinaryenDir>
+    <BuildBinaryenDir Condition="'$(TargetRid)' != '$(BuildRid)'">$(ArtifactsObjDir)build\binaryen\$(BuildRid)</BuildBinaryenDir>
     <NodeDir>$(ProjectDir)\node\dotnet</NodeDir>
     <BuildNodeDir Condition="'$(TargetRid)' == '$(BuildRid)'">$(NodeDir)</BuildNodeDir>
-    <BuildNodeDir Condition="'$(TargetRid)' != '$(BuildRid)'">$(BaseIntermediateOutputPath)\build\node\$(BuildRid)</BuildNodeDir>
+    <BuildNodeDir Condition="'$(TargetRid)' != '$(BuildRid)'">$(ArtifactsObjDir)build\node\$(BuildRid)</BuildNodeDir>
     <PythonDir>$(ProjectDir)\python\dotnet</PythonDir>
     <BuildPythonDir Condition="'$(TargetRid)' == '$(BuildRid)'">$(PythonDir)</BuildPythonDir>
-    <BuildPythonDir Condition="'$(TargetRid)' != '$(BuildRid)'">$(BaseIntermediateOutputPath)\build\python\$(BuildRid)</BuildPythonDir>
+    <BuildPythonDir Condition="'$(TargetRid)' != '$(BuildRid)'">$(ArtifactsObjDir)build\python\$(BuildRid)</BuildPythonDir>
     <LLVMDir>$(ProjectDir)\llvm\dotnet</LLVMDir>
     <BuildLLVMDir Condition="'$(TargetRid)' == '$(BuildRid)'">$(LLVMDir)</BuildLLVMDir>
-    <BuildLLVMDir Condition="'$(TargetRid)' != '$(BuildRid)'">$(BaseIntermediateOutputPath)\build\llvm\$(BuildRid)</BuildLLVMDir>
+    <BuildLLVMDir Condition="'$(TargetRid)' != '$(BuildRid)'">$(ArtifactsObjDir)build\llvm\$(BuildRid)</BuildLLVMDir>
     <EmscriptenDir>$(ProjectDir)\emscripten\dotnet</EmscriptenDir>
   </PropertyGroup>
 </Project>

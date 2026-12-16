@@ -1,7 +1,8 @@
 <Project>
+  <!-- The workload installer applies these permissions when it extracts the package. -->
   <Target Name="GenerateUnixPermissionsFile" Condition="!$([MSBuild]::IsOSPlatform('windows'))">
     <PropertyGroup>
-      <UnixFilePermissionsOutFile>$(ArtifactsObjDir)\$(MSBuildProjectName).UnixFilePermissions.xml</UnixFilePermissionsOutFile>
+      <UnixFilePermissionsFile>$(IntermediateOutputPath)UnixFilePermissions.xml</UnixFilePermissionsFile>
 
       <!-- don't pipe to another command, as we want this to fail if `find` fails -->
       <FindExecutableFilesCommand Condition="$([MSBuild]::IsOsPlatform('osx'))"  >find . -type f -perm +111 -exec sh -c "echo '{}' | sed 's,^\.\/,,'" \;</FindExecutableFilesCommand>
@@ -13,28 +14,31 @@
     </Exec>
 
     <ItemGroup>
-      <Lines Include="&lt;FileList&gt;" />
-      <Lines Include="  &lt;File Path=&quot;tools\%(_ExecFile.Identity)&quot; Permission=&quot;755&quot; /&gt;" />
-      <Lines Include="&lt;/FileList&gt;" />
+      <_UnixFilePermissionsLine Include="&lt;FileList&gt;" />
+      <_UnixFilePermissionsLine Include="&lt;File Path=&quot;tools\%(_ExecFile.Identity)&quot; Permission=&quot;755&quot; /&gt;" />
+      <_UnixFilePermissionsLine Include="&lt;/FileList&gt;" />
     </ItemGroup>
-    <WriteLinesToFile Lines="@(Lines)" File="$(UnixFilePermissionsOutFile)" Overwrite="true" />
+
+    <WriteLinesToFile File="$(UnixFilePermissionsFile)"
+                      Lines="@(_UnixFilePermissionsLine)"
+                      Overwrite="true"
+                      WriteOnlyWhenDifferent="true" />
 
     <ItemGroup>
-      <File Condition="!$([MSBuild]::IsOsPlatform('Windows'))" Include="$(UnixFilePermissionsOutFile)" TargetPath="data\UnixFilePermissions.xml" SkipPackageFileCheck="true" />
+      <FileWrites Include="$(UnixFilePermissionsFile)" />
     </ItemGroup>
   </Target>
 
   <!-- Only packages that carry a tools payload have executables needing Unix permissions, and those are
        exactly the ones that set ArtifactsDirToPackage and pull in GenerateUnixPermissionsFile. -->
-  <Target Name="SanityCheckUnixFilePermissionsFile" AfterTargets="Deploy" Condition="!$([MSBuild]::IsOSPlatform('windows')) and '$(ArtifactsDirToPackage)' != ''">
-    <!-- $(PackageOutputPath)$(Id).$(PackageVersion).nupkg -->
+  <Target Name="SanityCheckUnixFilePermissionsFile" AfterTargets="Pack" Condition="!$([MSBuild]::IsOSPlatform('windows')) and '$(ArtifactsDirToPackage)' != ''">
     <PropertyGroup>
-      <_UnpackedNuGetPath>$(ArtifactsObjDir)unpacked.$(Id)\</_UnpackedNuGetPath>
+      <_UnpackedNuGetPath>$(IntermediateOutputPath)unpacked\</_UnpackedNuGetPath>
       <_PermsFile>$(_UnpackedNuGetPath)data\UnixFilePermissions.xml</_PermsFile>
     </PropertyGroup>
 
     <RemoveDir Directories="$(_UnpackedNuGetPath)" />
-    <Unzip SourceFiles="$(PackageOutputPath)$(Id).$(PackageVersion).nupkg" DestinationFolder="$(_UnpackedNuGetPath)" />
+    <Unzip SourceFiles="$(PackageOutputPath)$(PackageId).$(PackageVersion).nupkg" DestinationFolder="$(_UnpackedNuGetPath)" />
 
     <Error Text="Could not find $(_PermsFile)" Condition="!Exists($(_PermsFile))" />
 
