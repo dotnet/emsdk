@@ -26,6 +26,7 @@ stages:
   - template: /eng/common/templates/jobs/jobs.yml
     parameters:
       enablePublishBuildArtifacts: true
+      publishingVersion: 4
 
       jobs:
       ############ macOS BUILD ############
@@ -50,8 +51,16 @@ stages:
             /p:TargetOS=osx
             /p:TargetArchitecture=$(targetArchitecture)
             /p:TargetRid=osx-$(targetArchitecture)
+            /p:AssetManifestFileName=osx-$(targetArchitecture).xml
             $(_InternalBuildArgs)
           displayName: Build
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: 'osx-$(targetArchitecture)_Artifacts'
+              continueOnError: true
         - bash: |
             rm -rf binaryen node python llvm emscripten
           displayName: Remove temporary artifacts
@@ -89,8 +98,16 @@ stages:
             /p:TargetOS=$(targetOS)
             /p:TargetArchitecture=$(targetArchitecture)
             /p:TargetRid=$(targetOS)-$(targetArchitecture)
+            /p:AssetManifestFileName=$(targetOS)-$(targetArchitecture).xml
             $(_InternalBuildArgs)
           displayName: Build and Publish
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: '$(targetOS)-$(targetArchitecture)_Artifacts'
+              continueOnError: true
         - bash: |
             rm -rf binaryen node llvm emscripten
           displayName: Remove temporary artifacts
@@ -132,8 +149,16 @@ stages:
             /p:TargetOS=windows
             /p:TargetArchitecture=$(targetArchitecture)
             /p:TargetRid=win-$(targetArchitecture)
+            /p:AssetManifestFileName=win-$(targetArchitecture).xml
             $(_InternalBuildArgs)
           displayName: Build workload pack MSIs and Publish
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: 'win-$(targetArchitecture)_Artifacts'
+              continueOnError: true
         - script: |
             rmdir /s /q binaryen node python llvm emscripten
           displayName: Remove temporary artifacts
