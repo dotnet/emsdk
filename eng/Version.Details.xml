@@ -235,25 +235,25 @@
       <Uri>https://github.com/dotnet/llvm-project</Uri>
       <Sha>5220a78ab120398609b5849beb16658514f827c2</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="12.0.0-beta.26612.1">
+    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="12.0.0-beta.26620.1">
       <Uri>https://github.com/dotnet/arcade</Uri>
-      <Sha>8c4d6a80c76432d2ca83b5006d3142ccbe491ef3</Sha>
+      <Sha>6a3321b369ab219abd98f7fe7d97282d9591a0a2</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Helix.Sdk" Version="12.0.0-beta.26612.1">
+    <Dependency Name="Microsoft.DotNet.Helix.Sdk" Version="12.0.0-beta.26620.1">
       <Uri>https://github.com/dotnet/arcade</Uri>
-      <Sha>8c4d6a80c76432d2ca83b5006d3142ccbe491ef3</Sha>
+      <Sha>6a3321b369ab219abd98f7fe7d97282d9591a0a2</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.XliffTasks" Version="12.0.0-beta.26612.1">
+    <Dependency Name="Microsoft.DotNet.XliffTasks" Version="12.0.0-beta.26620.1">
       <Uri>https://github.com/dotnet/arcade</Uri>
-      <Sha>8c4d6a80c76432d2ca83b5006d3142ccbe491ef3</Sha>
+      <Sha>6a3321b369ab219abd98f7fe7d97282d9591a0a2</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Build.Tasks.FileCatalog" Version="12.0.0-beta.26612.1">
+    <Dependency Name="Microsoft.DotNet.Build.Tasks.FileCatalog" Version="12.0.0-beta.26620.1">
       <Uri>https://github.com/dotnet/arcade</Uri>
-      <Sha>8c4d6a80c76432d2ca83b5006d3142ccbe491ef3</Sha>
+      <Sha>6a3321b369ab219abd98f7fe7d97282d9591a0a2</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Build.Tasks.Workloads" Version="12.0.0-beta.26612.1">
+    <Dependency Name="Microsoft.DotNet.Build.Tasks.Workloads" Version="12.0.0-beta.26620.1">
       <Uri>https://github.com/dotnet/arcade</Uri>
-      <Sha>8c4d6a80c76432d2ca83b5006d3142ccbe491ef3</Sha>
+      <Sha>6a3321b369ab219abd98f7fe7d97282d9591a0a2</Sha>
     </Dependency>
   </ToolsetDependencies>
 </Dependencies>
