@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Dependencies>
-  <Source Uri="https://github.com/dotnet/dotnet" Mapping="emsdk" Sha="6d11cdefa642167b3cd16c0211024706e0c3094e" BarId="347169" />
+  <Source Uri="https://github.com/dotnet/dotnet" Mapping="emsdk" Sha="270d2cc921f9301b0d298edd1e20b25a5e08530a" BarId="347371" />
   <ProductDependencies>
     <Dependency Name="runtime.linux-arm64.Microsoft.NETCore.Runtime.Wasm.Binaryen.Transport" Version="11.0.0-alpha.1.26607.2">
       <Uri>https://github.com/dotnet/binaryen</Uri>
@@ -236,25 +236,25 @@
       <Uri>https://github.com/dotnet/llvm-project</Uri>
       <Sha>02c3d6c0cd1ffdc398eaf72cf3212630f132ec92</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="11.0.0-beta.26627.115">
+    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="11.0.0-beta.26629.121">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>6d11cdefa642167b3cd16c0211024706e0c3094e</Sha>
+      <Sha>270d2cc921f9301b0d298edd1e20b25a5e08530a</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Helix.Sdk" Version="11.0.0-beta.26627.115">
+    <Dependency Name="Microsoft.DotNet.Helix.Sdk" Version="11.0.0-beta.26629.121">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>6d11cdefa642167b3cd16c0211024706e0c3094e</Sha>
+      <Sha>270d2cc921f9301b0d298edd1e20b25a5e08530a</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Build.Tasks.Packaging" Version="11.0.0-beta.26627.115">
+    <Dependency Name="Microsoft.DotNet.Build.Tasks.Packaging" Version="11.0.0-beta.26629.121">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>6d11cdefa642167b3cd16c0211024706e0c3094e</Sha>
+      <Sha>270d2cc921f9301b0d298edd1e20b25a5e08530a</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.XliffTasks" Version="11.0.0-beta.26627.115">
+    <Dependency Name="Microsoft.DotNet.XliffTasks" Version="11.0.0-beta.26629.121">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>6d11cdefa642167b3cd16c0211024706e0c3094e</Sha>
+      <Sha>270d2cc921f9301b0d298edd1e20b25a5e08530a</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Build.Tasks.FileCatalog" Version="11.0.0-beta.26627.115">
+    <Dependency Name="Microsoft.DotNet.Build.Tasks.FileCatalog" Version="11.0.0-beta.26629.121">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>6d11cdefa642167b3cd16c0211024706e0c3094e</Sha>
+      <Sha>270d2cc921f9301b0d298edd1e20b25a5e08530a</Sha>
     </Dependency>
   </ToolsetDependencies>
 </Dependencies>
