@@ -146,9 +146,9 @@
       <Uri>https://github.com/dotnet/llvm-project</Uri>
       <Sha>2cfe42ea4a7fe364dcb197beca469af8edec0ad6</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.NETCore.Runtime.Wasm.Emscripten.Transport" Version="10.0.0-alpha.1.26603.3">
+    <Dependency Name="Microsoft.NETCore.Runtime.Wasm.Emscripten.Transport" Version="10.0.0-alpha.1.27051.1">
       <Uri>https://github.com/dotnet/emscripten</Uri>
-      <Sha>fa5741cd44f4932ef14a40e53877ff907bd85c75</Sha>
+      <Sha>5dbe2263a41c161ecc75c09260ba61426262f247</Sha>
     </Dependency>
   </ProductDependencies>
   <ToolsetDependencies>
